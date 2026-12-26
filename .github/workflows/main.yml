@@ -1,0 +1,28 @@
+name: Build FAP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ufbt and Unleashed SDK
+        run: |
+          pip install ufbt
+          ufbt update --index-url https://up.unleashedflip.com/directory.json
+
+      - name: Build .fap
+        run: ufbt
+
+      - name: Upload .fap artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ir-bruteforcer-fap
+          path: dist/*.fap
